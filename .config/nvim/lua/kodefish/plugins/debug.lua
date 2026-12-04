@@ -89,7 +89,5 @@ return {
         vim.fn.sign_define("DapBreakpoint", { text = "●", texthl = "", numhl = "", linehl = "" })
         vim.fn.sign_define("DapStopped", { text = "→", texthl = "", numhl = "", linehl = "" })
 
-        -- Load launch.json
-        require("dap.ext.vscode").load_launchjs()
     end,
 }

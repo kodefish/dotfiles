@@ -27,7 +27,7 @@ return {
 		})
 
 		-- TODO: Detect which LSP / Tools are necessary based on the host os
-		-- Python: [basedpyright, ruff_lsp]
+		-- Python: [basedpyright, ty, ruff]
 		-- Lua: [lua_ls, stylua]
 
 		-- Add default lsp servers
@@ -35,6 +35,7 @@ return {
 			ensure_installed = {
 				"lua_ls",
 				"basedpyright",
+				"ty",
 				"ruff",
 				"yamlls",
                 "terraformls",

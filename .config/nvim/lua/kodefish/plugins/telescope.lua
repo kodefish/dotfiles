@@ -8,6 +8,35 @@ return {
 		"nvim-telescope/telescope-ui-select.nvim",
 	},
 	config = function()
+		local ok, ts_parsers = pcall(require, "nvim-treesitter.parsers")
+		if ok and ts_parsers.ft_to_lang == nil then
+			ts_parsers.ft_to_lang = vim.treesitter.language.get_lang
+		end
+		if ok and ts_parsers.get_parser == nil then
+			ts_parsers.get_parser = vim.treesitter.get_parser
+		end
+
+		if package.preload["nvim-treesitter.configs"] == nil then
+			package.preload["nvim-treesitter.configs"] = function()
+				return {
+					is_enabled = function(module, lang, bufnr)
+						if module ~= "highlight" then
+							return true
+						end
+
+						local filename = vim.api.nvim_buf_get_name(bufnr)
+						return not (lang == "yaml" and (filename:match("%.jinja$") or filename:match("%.jinja2$")))
+					end,
+					get_module = function(module)
+						if module == "highlight" then
+							return { additional_vim_regex_highlighting = false }
+						end
+						return {}
+					end,
+				}
+			end
+		end
+
 		local telescope = require("telescope")
 		local actions = require("telescope.actions")
 		local builtin = require("telescope.builtin")
@@ -15,6 +44,9 @@ return {
 		telescope.setup({
 			defaults = {
 				path_display = { "truncate" },
+				preview = {
+					treesitter = false,
+				},
 				mappings = {
 					i = {
 						["<C-k>"] = actions.move_selection_previous, -- move to previous result
