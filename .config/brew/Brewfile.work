@@ -1,6 +1,6 @@
 brew "python@3.12"
-tap "hashicorp/tap"
-brew "hashicorp/tap/terraform"
+# Terraform is selected by tfenv from repo-local .terraform-version files.
+brew "tfenv"
 cask "google-cloud-sdk"
 cask "pantsbuild/tap/pants"
 brew "pipx"

@@ -71,7 +71,7 @@ automatically-unhide-macos-hidden-apps = false
 
 [workspace-to-monitor-force-assignment]
     1 = '1' # Left monitor
-    2 = '3' # Right monitor
+    2 = ['3', '1'] # Right monitor, fallback to left external
     # main is always the laptop
     3 = 'main'
     4 = 'main'

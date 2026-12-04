@@ -50,6 +50,7 @@ alias vim='nvim'
 # Add custom scripts to PATH
 set -gx PATH "$HOME/.local/bin" $PATH
 set -gx PATH "$HOME/.pixi/bin" $PATH
+set -gx PATH "$HOME/.nix-profile/bin" $PATH
 # Increase file descriptor limit (needed for rattler/pixi with many projects)
 ulimit -n 65536
 
