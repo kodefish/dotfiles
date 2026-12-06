@@ -26,7 +26,7 @@ return {
 				time_format = "%H:%M:%S",
 			},
 			completion = {
-				nvim_cmp = true,
+				nvim_cmp = false, -- this obsidian.nvim only supports nvim-cmp, which was replaced by blink.cmp
 				min_chars = 2,
 			},
 		})

@@ -75,3 +75,6 @@ vim.filetype.add({
         [".*/.github/workflows/.*%.ya?ml"] = "yaml.ghaction",
     },
 })
+
+-- The built-in completion menu shows at most 15 items (blink.cmp sets its own height)
+vim.opt.pumheight = 15

@@ -13,8 +13,7 @@ return {
 		"neovim/nvim-lspconfig",
 		lazy = false,
 		dependencies = {
-			"hrsh7th/cmp-nvim-lsp",
-			"folke/neodev.nvim", -- Provides lsp completion for neovim config
+			"saghen/blink.cmp", -- completion capabilities to advertise to servers
 			"folke/neoconf.nvim", -- Per-project lsp config
 			"seblyng/roslyn.nvim", -- Advanced dotnet configuration
 		},
@@ -27,16 +26,12 @@ return {
 				end, { nargs = "*", desc = "Restart LSP clients (alias for :lsp restart)" })
 			end
 
-			-- IMPORTANT: make sure to setup neodev BEFORE lspconfig
-			local neodev = require("neodev")
-			neodev.setup()
-
 			-- IMPORTANT: make sure to setup neoconf before lspconfig
 			local neoconf = require("neoconf")
 			neoconf.setup()
 
 			-- Lsp config
-			local cmp_nvim_lsp = require("cmp_nvim_lsp")
+			local blink = require("blink.cmp")
 
 			-- set general keymaps
 			local opts = { noremap = true, silent = true }
@@ -115,15 +110,14 @@ return {
 				bufopts.desc = "Restart LSP"
 				vim.keymap.set("n", "<leader>lr", "<cmd>LspRestart<cr>", bufopts)
 
-				bufopts.desc = "Show completions"
-				vim.keymap.set("i", "<c-Space>", vim.lsp.completion.get, opts)
+				-- <C-Space> (show completions) comes from blink.cmp; see plugins/completions.lua
 				if client.name == "ruff" then
 					-- Disable hover in favor of basedpyright / ty
 					client.server_capabilities.hoverProvider = false
 				end
 			end
 
-			local capabilities = cmp_nvim_lsp.default_capabilities()
+			local capabilities = blink.get_lsp_capabilities()
 
 			-- Lua
 			vim.lsp.enable("lua_ls")
@@ -241,7 +235,7 @@ return {
 			})
 
 			-- YAML
-			local yamlls_capabilities = cmp_nvim_lsp.default_capabilities()
+			local yamlls_capabilities = blink.get_lsp_capabilities()
 			yamlls_capabilities.textDocument.foldingRange = {
 				dynamicRegistration = false,
 				lineFoldingOnly = true,

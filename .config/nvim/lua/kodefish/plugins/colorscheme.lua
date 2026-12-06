@@ -15,6 +15,14 @@ return {
 		-- Latte when 'background' is light, Frappé when dark
 		require("catppuccin").setup({
 			background = { light = "latte", dark = "frappe" },
+			custom_highlights = function(colors)
+				return {
+					-- Completion items in the normal text colour rather than faded grey,
+					-- with the typed characters in bold blue
+					BlinkCmpMenu = { fg = colors.text, bg = colors.mantle },
+					BlinkCmpLabelMatch = { fg = colors.blue, style = { "bold" } },
+				}
+			end,
 		})
 
 		-- Rex doesn't answer the background colour query (OSC 11) that nvim uses
