@@ -24,6 +24,7 @@ cask "steipete/tap/codexbar"
 brew "pandoc"
 brew "charmbracelet/tap/freeze"
 brew "just" # command runner
+brew "direnv" # per-directory env vars; hooked in zsh and fish configs
 brew "jq"
 brew "yq"
 
