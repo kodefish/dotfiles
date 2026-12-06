@@ -2,6 +2,7 @@
 brew "fish"
 brew "neovim"
 brew "ripgrep" # fast string search, used by neovim's Telescope plugin
+brew "tree-sitter-cli" # compiles parsers for nvim-treesitter (main branch)
 brew "tmux"
 cask "buntec/btmux/btmux"
 brew "lazygit"
@@ -22,5 +23,12 @@ cask "raycast"
 cask "steipete/tap/codexbar"
 brew "pandoc"
 brew "charmbracelet/tap/freeze"
+brew "just" # command runner
 brew "jq"
 brew "yq"
+
+# Dev tooling for personal projects
+brew "gh"
+brew "uv"
+brew "pnpm"
+brew "cloudflared"
