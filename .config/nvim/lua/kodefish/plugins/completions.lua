@@ -154,10 +154,14 @@ return {
 			-- The first item is highlighted, so <CR> accepts it, as with nvim-cmp's select = true
 			list = { selection = { preselect = true, auto_insert = false } },
 			menu = {
-				-- ctrl+space still opens it in strings and comments
-				auto_show = function()
-					return not in_string_or_comment()
+				-- Opens on its own once 2 characters of a word are typed (also after a dot),
+				-- and never in strings and comments. ctrl+space opens it at any time.
+				auto_show = function(ctx)
+					return #ctx.get_keyword() >= 2 and not in_string_or_comment()
 				end,
+				-- ...and only after a 250 ms pause in typing (each keystroke restarts the wait),
+				-- so it doesn't flicker while typing. ctrl+space skips the wait.
+				auto_show_delay_ms = 250,
 				border = "rounded",
 				max_height = 12,
 				-- Fixed width, so the menu doesn't jump as you type
@@ -180,8 +184,8 @@ return {
 				},
 			},
 			documentation = {
-				auto_show = true,
-				auto_show_delay_ms = 300,
+				-- Only on request (ctrl+space while the menu is open), as in VS Code
+				auto_show = false,
 				-- Long signatures (e.g. every overload of a function) push the description
 				-- out of view: drop them when there is a description to show instead.
 				-- The argument hints still show the signature while typing the call.
@@ -229,6 +233,14 @@ return {
 							end
 						end
 						return add_missing_python_defs(ctx, kept)
+					end,
+				},
+				snippets = {
+					min_keyword_length = 2, -- snippets only after 2 chars
+					score_offset = -3, -- below language server matches that fit as well
+					-- Not after a dot: `value.s` completes the object's methods
+					should_show_items = function(ctx)
+						return not ctx.line:sub(1, ctx.bounds.start_col - 1):match("%.$")
 					end,
 				},
 				buffer = { min_keyword_length = 3 }, -- buffer words only after 3 chars

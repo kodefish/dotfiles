@@ -1,7 +1,4 @@
--- Rex config. Tabs, splits, panes and sessions use Rex's default keys.
-
--- ctrl+x starts a sequence, so ctrl+x twice sends it through to the program
-rex.bind("ctrl+x>ctrl+x", "pane.send_key", { key = "ctrl+x" })
+-- Rex config. Panes, tabs and sessions on cmd keys; splits use Rex's default keys.
 
 -- Vim-style pane navigation
 rex.bind("cmd+h", "pane.focus", { direction = "left" })
@@ -17,12 +14,6 @@ rex.bind("cmd+shift+k", "session.previous")
 
 -- List sessions to switch between
 rex.bind("cmd+s", "session.switch")
-
--- Older ctrl+x versions of the pane navigation, kept while switching to cmd+hjkl
-rex.bind("ctrl+x>h", "pane.focus", { direction = "left" })
-rex.bind("ctrl+x>j", "pane.focus", { direction = "down" })
-rex.bind("ctrl+x>k", "pane.focus", { direction = "up" })
-rex.bind("ctrl+x>l", "pane.focus", { direction = "right" })
 
 -- Lazygit in a floating pane over 90% of the window, in the pane's directory
 rex.action{
