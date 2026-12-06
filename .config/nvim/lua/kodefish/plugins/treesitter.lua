@@ -52,7 +52,9 @@ return {
 						return
 					end
 
-					vim.treesitter.start(bufnr, lang)
+					if not pcall(vim.treesitter.start, bufnr, lang) then
+						return
+					end
 					vim.bo[bufnr].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
 				end,
 			})
