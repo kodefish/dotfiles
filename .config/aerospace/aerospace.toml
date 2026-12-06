@@ -1,3 +1,8 @@
+config-version = 2
+
+# Workspaces that stay alive even when empty (v1 inferred these from the keybindings)
+persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7"]
+
 # You can use it to add commands that run after AeroSpace startup.
 # Available commands : https://nikitabobko.github.io/AeroSpace/commands
 after-startup-command = []
@@ -172,6 +177,10 @@ if.app-id = "com.mitchellh.ghostty"
 run = "move-node-to-workspace 1"
 
 [[on-window-detected]]
+if.app-id = "com.superlogical.rex"
+run = "move-node-to-workspace 1"
+
+[[on-window-detected]]
 if.app-id = "org.mozilla.firefox"
 if.window-title-regex-substring = "Work"
 run = "move-node-to-workspace 2"
@@ -189,6 +198,10 @@ run = "move-node-to-workspace 3"
 [[on-window-detected]]
 if.app-id = "com.google.Chrome"
 if.window-title-regex-substring = "Personal"
+run = "move-node-to-workspace 3"
+
+[[on-window-detected]]
+if.app-id = "com.apple.Safari"
 run = "move-node-to-workspace 3"
 
 [[on-window-detected]]
