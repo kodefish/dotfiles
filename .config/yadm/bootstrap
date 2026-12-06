@@ -22,6 +22,10 @@ if [ "$system_type" = "Darwin" ]; then
     brew bundle --file="$WORK_BREWFILE"
   fi
 
+  # Rex: move "Hide Rex" from cmd+h to ctrl+opt+cmd+h, so cmd+h reaches Rex's
+  # pane navigation (see ~/.config/rex/init.lua). Takes effect when Rex restarts.
+  defaults write com.superlogical.rex NSUserKeyEquivalents -dict-add "Hide Rex" "@~^h"
+
   # Change default shell to fish if available and not already set
   if command -v fish >/dev/null 2>&1; then
     FISH_PATH=$(which fish)

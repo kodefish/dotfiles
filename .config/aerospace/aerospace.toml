@@ -37,7 +37,7 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 # You can effectively turn off macOS "Hide application" (cmd-h) feature by toggling this flag
 # Useful if you don't use this macOS feature, but accidentally hit cmd-h or cmd-alt-h key
 # Also see: https://nikitabobko.github.io/AeroSpace/goodies#disable-hide-app
-automatically-unhide-macos-hidden-apps = false
+automatically-unhide-macos-hidden-apps = true
 
 # Possible values: (qwerty|dvorak|colemak)
 # See https://nikitabobko.github.io/AeroSpace/guide#key-mapping
@@ -70,8 +70,8 @@ automatically-unhide-macos-hidden-apps = false
 [mode.main.binding]
     ctrl-prefix = "mode prefix"
 
-    # Disable hide
-    cmd-h = []
+    # Disable hide others. cmd-h is left free for Rex's pane navigation; apps hidden
+    # with it elsewhere come back via automatically-unhide-macos-hidden-apps above
     cmd-alt-h = []
 
 [workspace-to-monitor-force-assignment]

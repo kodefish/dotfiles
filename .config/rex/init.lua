@@ -4,6 +4,21 @@
 rex.bind("ctrl+x>ctrl+x", "pane.send_key", { key = "ctrl+x" })
 
 -- Vim-style pane navigation
+rex.bind("cmd+h", "pane.focus", { direction = "left" })
+rex.bind("cmd+j", "pane.focus", { direction = "down" })
+rex.bind("cmd+k", "pane.focus", { direction = "up" })
+rex.bind("cmd+l", "pane.focus", { direction = "right" })
+
+-- Tabs left and right, sessions down and up the sidebar
+rex.bind("cmd+shift+h", "client.tab.previous")
+rex.bind("cmd+shift+l", "client.tab.next")
+rex.bind("cmd+shift+j", "session.next")
+rex.bind("cmd+shift+k", "session.previous")
+
+-- List sessions to switch between
+rex.bind("cmd+s", "session.switch")
+
+-- Older ctrl+x versions of the pane navigation, kept while switching to cmd+hjkl
 rex.bind("ctrl+x>h", "pane.focus", { direction = "left" })
 rex.bind("ctrl+x>j", "pane.focus", { direction = "down" })
 rex.bind("ctrl+x>k", "pane.focus", { direction = "up" })
@@ -30,7 +45,7 @@ rex.action{
     }
   end,
 }
-rex.bind("ctrl+x>shift+g", "lazygit_popup")
+rex.bind("cmd+shift+g", "lazygit_popup")
 
 -- Appearance from ~/.config/ghostty/config: run "Apply Appearance" from the
 -- command palette (shift+cmd+p) once on a new machine
