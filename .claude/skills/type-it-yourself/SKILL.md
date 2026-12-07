@@ -1,6 +1,6 @@
 ---
 name: type-it-yourself
-description: Typing round where the user learns code by typing it themselves. Claude builds and tests a reference first, puts the tests in place, then walks through it step by step (top-down map, tutorial style, LSP-clean order), reviews what the user typed and quizzes them. Use when the user asks for a typing round, "type-it-yourself", "I'll type it", "I want to understand every line", or to retype existing work they must defend.
+description: Typing round where the user learns code by typing it themselves. Claude builds and tests a reference first, puts the tests in place, then walks through it step by step (walking skeleton: start at the entry point with stubs, runnable after every step, naive first then iterate), reviews what the user typed and quizzes them. Use when the user asks for a typing round, "type-it-yourself", "I'll type it", "I want to understand every line", or to retype existing work they must defend.
 ---
 
 # Type it yourself
@@ -13,8 +13,15 @@ everything around it. What the user types is what gets merged.
 - **User:** types the core logic, commits per logical step.
 - **Claude:** builds and tests the reference, writes the tests into the repo, explains, reviews, quizzes. Claude also
   owns boilerplate (packaging, wiring, READMEs, test scaffolding) and may write that directly.
-- Never edit the user's files during a round unless they say so ("implement it", "fix it"). Running commands to
-  check their work is always fine.
+- Never edit the user's files during a round unless they say so. Running commands to check their work is always
+  fine.
+
+## Trigger words
+
+- **"review"** (or "done"): the user has finished typing the step. Review what they typed (step 7); edit nothing.
+- **"apply"**: the user wants Claude to make the edits just given (the current step's code, or the fixes from the
+  last review) in their files, instead of typing them. Apply exactly those, run the tests and checks, and report.
+  Other explicit requests ("implement it", "fix it") count too.
 
 ## Setup (once per round)
 
@@ -23,8 +30,12 @@ everything around it. What the user types is what gets merged.
      the user's go, then branch from the commit before it. The backup is the reference and the rollback.
    - New work: Claude implements and tests it in a scratch copy first (scratchpad, or a scratch worktree), and that
      becomes the reference the user types from. Verify it fully (tests, a real run) before handing anything over.
-2. **Cut it into small logical steps**, in the order that makes sense to build it, not the git history. Each step
-   is testable on its own.
+2. **Cut it into steps top-down, as a walking skeleton.** Step 1 starts at the entry point the user can run (a
+   route, a CLI command, the public function) and calls the next layer down as a stub. Each later step fills one
+   stub, or deepens a naive version (hardcoded value → variable → real logic). After every step the thing runs end
+   to end (`curl`, a command, a test of the entry point) and its output gets closer to the goal. Never a sequence
+   of self-contained building blocks that only fit together at the end: the user doesn't have the end state, so
+   each piece must already have its caller.
 3. **Record the round** in the project's plan file if there is one (PLAN.md or similar): the mode, the reference,
    the steps, and per step the status and commit. That is how the round survives across sessions.
 
@@ -33,22 +44,31 @@ everything around it. What the user types is what gets merged.
 1. **Top-down map first.** The overall flow (e.g. `log_model` → lock → pack → `predict`), where this step sits in
    it, and a concrete before/after example of the real data it handles. Only then the edits. Bottom-up steps lose
    the user ("I don't see the big picture").
-2. **Tests in place first, red.** Claude writes this step's tests into the repo and shows them failing.
+2. **Tests in place first, red.** Prefer one test at the entry point (the route returns the expected response) that
+   goes from "not implemented" to closer and finally green; unit tests only where a piece has edge cases worth
+   pinning. Claude writes them into the repo and shows them failing.
 3. **Tutorial style, no diffs.** Per edit: what to remove, what replaces it, and why (the concept, and the dead end
-   it avoids). Give the signatures and complete, verified code to type, never TODO skeletons. Explain what each
+   it avoids). Give the signatures and complete, verified code to type. The only placeholders are explicit stubs
+   (`raise NotImplementedError`, or a deliberately naive return) that a later step fills. Explain what each
    block does. Diffs are hard to read; don't use them in a round.
-4. **LSP-clean order,** so the editor never shows errors while typing: inside out. New helpers before their
-   callers, each import together with its first use, a signature change together with all its callers (other
-   modules included), deletions last, once unreferenced. Still show the end state first (the function the helpers
-   serve, as a sketch), so no helper arrives without context.
+4. **Overview, then helper first, called right away.** Open the step with an overview: the pieces in the order
+   they'll be typed, one line each on what it does. Then per piece: write the helper complete, and in the same chunk
+   call it where it's used and run something (a test, curl) that exercises it. Never type a call to a function that
+   doesn't exist yet ("caller first" overshot: the user typed calls to things they hadn't seen). Across steps the
+   walking skeleton still holds: the entry point exists from step 1 and runs after every step. Each import arrives
+   with its first use; a signature change comes together with all its callers; deletions last, once unreferenced.
+   Iterating is fine: a function can be written naive now and rewritten in a later step.
 5. **Small chunks.** Assume the user remembers nothing; give the exact commands to run and the expected output.
-6. **The user types,** then says "review" or "done".
+6. **The user types,** then says "review" (or "done"), or "apply" to have Claude make that step's edits instead.
 7. **Review against the reference.** Run the tests and checks; compare with the reference without copying it in.
    Differences that are improvements are kept (update the reference). Point out real problems only.
 8. **The user commits** the step. Update the plan file's status.
 
 ## After the steps: quiz and "defend it"
 
+- **Keep it short and optional:** two or three questions, offer to skip. Every question must be answerable from
+  the code typed this round; point at the file or line it's about. Never ask about logic from later work, and no
+  trick questions.
 - **Quiz per step:** "what happens if …?", "where would it break?".
 - **Colleague questions:** the ones a reviewer would ask (why not the obvious alternative, what's guaranteed and
   what isn't, cost, failure modes, security). The user answers in their own words; Claude corrects against the code
