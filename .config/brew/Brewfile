@@ -24,6 +24,7 @@ cask "steipete/tap/codexbar"
 brew "pandoc"
 brew "charmbracelet/tap/freeze"
 brew "just" # command runner
+brew "f1bonacc1/tap/process-compose" # runs several dev processes together (augo-dash: just up)
 brew "direnv" # per-directory env vars; hooked in zsh and fish configs
 brew "jq"
 brew "yq"
