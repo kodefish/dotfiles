@@ -51,12 +51,13 @@ rex.action{
     rex.client.queue("client.setting.terminal.typography.font", { value = "MesloLGMDZ Nerd Font Mono" })
     rex.client.queue("client.setting.terminal.typography.size", { value = 16 })
     rex.client.queue("client.setting.terminal.cursor.style", { value = "block" })
-    -- Nothing transparent: inactive panes are not faded (opacity is 0 to 1),
-    -- so the terminal reads well over other windows. The active pane is
-    -- marked by a full-strength highlighted edge instead. A direct value did
-    -- not stick for the edge's opacity, so it is raised by slider steps.
-    rex.client.queue("client.setting.interface.inactive_panes.content_opacity", { value = 1 })
-    rex.client.queue("client.setting.interface.inactive_panes.surface_opacity", { value = 1 })
+    -- Nothing transparent: inactive panes are not faded, so the terminal
+    -- reads well over other windows. The active pane is marked by a
+    -- full-strength highlighted edge instead. Opacities are raised by slider
+    -- steps: a direct value did not stick for the edge's opacity, and Rex
+    -- 1.0.1 reads { value = 1 } as 1%, which fades inactive panes fully.
+    rex.client.queue("client.setting.interface.inactive_panes.content_opacity", { increase = 100 })
+    rex.client.queue("client.setting.interface.inactive_panes.surface_opacity", { increase = 100 })
     rex.client.queue("client.setting.interface.active_panes.active_border", { value = true })
     rex.client.queue("client.setting.interface.active_panes.active_border_color", { value = "accent" })
     rex.client.queue("client.setting.interface.active_panes.active_border_opacity", { increase = 50 })
