@@ -9,6 +9,11 @@ if [ "$system_type" = "Darwin" ]; then
     echo "Installing homebrew"
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
   fi
+  # A fresh install isn't on PATH yet: without this, brew bundle and the
+  # fish check below fail on a new machine
+  if [ -x /opt/homebrew/bin/brew ]; then
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+  fi
 
   BREWFILE="$HOME/.config/brew/Brewfile"
   if [ -f "$BREWFILE" ]; then
@@ -36,7 +41,7 @@ if [ "$system_type" = "Darwin" ]; then
     fi
 
     # Ensure fish is listed in /etc/shells
-    if ! grep -q "$FISH_PATH" /etc/shells; then
+    if ! grep -qx "$FISH_PATH" /etc/shells; then
       echo "Adding fish to /etc/shells"
       echo "$FISH_PATH" | sudo tee -a /etc/shells >/dev/null
     fi

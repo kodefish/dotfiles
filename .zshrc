@@ -12,6 +12,8 @@ bindkey '^[[B' history-search-forward
 
 # History
 HISTFILE="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/history"
+# zsh doesn't create the folder itself, and without it no history is saved
+[[ -d "${HISTFILE:h}" ]] || mkdir -p "${HISTFILE:h}"
 HISTSIZE=100000
 SAVEHIST=100000
 # Append to history instead of overwrite

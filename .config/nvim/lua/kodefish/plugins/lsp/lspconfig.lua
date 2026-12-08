@@ -73,6 +73,39 @@ return {
 				vim.lsp.buf.format({ bufnr = bufnr })
 			end
 
+			-- Code actions grouped by server: ty first (imports, type fixes), then the
+			-- others, ruff's lint actions last. Neovim lists them in no set server order.
+			local action_rank = { ty = 1, ruff = 3 }
+			local function code_action()
+				local select = vim.ui.select
+				-- Reorder the list on its way to the picker, then put the picker back
+				vim.ui.select = function(items, opts, on_choice)
+					vim.ui.select = select
+					if opts and opts.kind == "codeaction" then
+						local function rank(i)
+							local client = vim.lsp.get_client_by_id(items[i].ctx.client_id)
+							return action_rank[client and client.name] or 2
+						end
+						local order = {}
+						for i = 1, #items do
+							order[i] = { item = items[i], rank = rank(i), index = i }
+						end
+						-- Within a server, keep the server's own order
+						table.sort(order, function(a, b)
+							if a.rank ~= b.rank then
+								return a.rank < b.rank
+							end
+							return a.index < b.index
+						end)
+						items = vim.tbl_map(function(o)
+							return o.item
+						end, order)
+					end
+					return select(items, opts, on_choice)
+				end
+				vim.lsp.buf.code_action()
+			end
+
 			local on_attach = function(client, bufnr)
 				-- Set buffer specific keymaps
 				local bufopts = { noremap = true, silent = false, buffer = bufnr }
@@ -93,7 +126,7 @@ return {
 				vim.keymap.set("n", "<leader>vd", vim.diagnostic.open_float, bufopts)
 
 				bufopts.desc = "Show code actions"
-				vim.keymap.set({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, bufopts)
+				vim.keymap.set({ "n", "v" }, "<leader>ca", code_action, bufopts)
 
 				bufopts.desc = "Show LSP references"
 				vim.keymap.set("n", "<leader>fr", "<cmd>Telescope lsp_references<cr>", bufopts)
