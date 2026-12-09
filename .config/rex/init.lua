@@ -15,6 +15,9 @@ rex.bind("cmd+shift+k", "session.previous")
 -- List sessions to switch between
 rex.bind("cmd+s", "session.switch")
 
+-- Rename the current session
+rex.bind("cmd+shift+r", "session.rename")
+
 -- Lazygit in a floating pane over 90% of the window, in the pane's directory
 rex.action{
   name = "lazygit_popup",
