@@ -27,6 +27,13 @@ if [ "$system_type" = "Darwin" ]; then
     brew bundle --file="$WORK_BREWFILE"
   fi
 
+  # SSH key for this machine (servers, git): ed25519, no passphrase. Never committed; each machine makes its own.
+  if [ ! -f "$HOME/.ssh/id_ed25519" ]; then
+    echo "Creating an SSH key"
+    mkdir -p "$HOME/.ssh" && chmod 700 "$HOME/.ssh"
+    ssh-keygen -q -t ed25519 -N "" -C "$(whoami)@$(scutil --get LocalHostName)" -f "$HOME/.ssh/id_ed25519"
+  fi
+
   # Rex: move "Hide Rex" from cmd+h to ctrl+opt+cmd+h, so cmd+h reaches Rex's
   # pane navigation (see ~/.config/rex/init.lua). Takes effect when Rex restarts.
   defaults write com.superlogical.rex NSUserKeyEquivalents -dict-add "Hide Rex" "@~^h"
