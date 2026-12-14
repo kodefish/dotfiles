@@ -10,7 +10,10 @@
 
 ## Vendored Claude skills
 
-`~/.claude/skills/{handoff,grill-me,grilling,wait-what}` are copied unchanged from
+`~/.claude/skills/{handoff,grill-me,grilling,wait-what}` are copied from
 [mattpocock/skills](https://github.com/mattpocock/skills) (`skills/productivity/`, MIT, licence beside them) at commit
 `665a2d04a818b88e57e5f535f958794134857c25`. `grill-me` only calls `grilling`, so they go together. To update, copy
 each `SKILL.md` again from a newer commit and change the hash here.
+
+One local change: `grilling` asks each round with AskUserQuestion (multiple choice) where upstream writes the
+questions out as text. Redo that edit after an update. The rule itself is in `~/.claude/CLAUDE.md`.
