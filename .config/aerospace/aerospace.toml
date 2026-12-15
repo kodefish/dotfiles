@@ -68,6 +68,38 @@ automatically-unhide-macos-hidden-apps = true
 # 'main' binding mode must be always presented
 # Fallback value (if you omit the key): mode.main.binding = {}
 [mode.main.binding]
+    # Two layers on the same keys: cmd is Rex (panes, tabs, sessions), alt is
+    # AeroSpace (windows, workspaces). Shift moves the thing instead of the focus.
+    # Rare commands (layouts, resize, reload) live in the prefix mode below.
+    alt-h = 'focus --boundaries-action wrap-around-the-workspace left'
+    alt-j = 'focus --boundaries-action wrap-around-the-workspace down'
+    alt-k = 'focus --boundaries-action wrap-around-the-workspace up'
+    alt-l = 'focus --boundaries-action wrap-around-the-workspace right'
+
+    alt-shift-h = 'swap --wrap-around left'
+    alt-shift-j = 'swap --wrap-around down'
+    alt-shift-k = 'swap --wrap-around up'
+    alt-shift-l = 'swap --wrap-around right'
+
+    alt-1 = 'workspace 1'    # Dev
+    alt-2 = 'workspace 2'    # Work Browser
+    alt-3 = 'workspace 3'    # Personal Browser
+    alt-4 = 'workspace 4'    # Chats
+    alt-5 = 'workspace 5'    # Utils (Finder, settings, etc.)
+    alt-6 = 'workspace 6'    # Notes
+    alt-7 = 'workspace 7'    # Media
+
+    alt-shift-1 = ['move-node-to-workspace 1', 'workspace 1']
+    alt-shift-2 = ['move-node-to-workspace 2', 'workspace 2']
+    alt-shift-3 = ['move-node-to-workspace 3', 'workspace 3']
+    alt-shift-4 = ['move-node-to-workspace 4', 'workspace 4']
+    alt-shift-5 = ['move-node-to-workspace 5', 'workspace 5']
+    alt-shift-6 = ['move-node-to-workspace 6', 'workspace 6']
+    alt-shift-7 = ['move-node-to-workspace 7', 'workspace 7']
+
+    alt-tab = 'workspace-back-and-forth'
+    alt-shift-tab = 'move-workspace-to-monitor --wrap-around next'
+
     ctrl-prefix = "mode prefix"
 
     # Disable hide others. cmd-h is left free for Rex's pane navigation; apps hidden
