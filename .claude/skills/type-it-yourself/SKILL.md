@@ -14,8 +14,8 @@ everything around it. What the user types is what gets merged.
 - **Claude:** builds and tests the reference, writes the tests into the repo, explains, reviews, quizzes, and commits
   each step once its review passes. Claude also owns boilerplate (packaging, wiring, READMEs, test scaffolding) and
   may write that directly.
-- Never edit the user's files during a round unless they say so. Running commands to check their work is always
-  fine.
+- Never edit the user's files during a round unless they say so. Two exceptions: running commands to check their
+  work is always fine, and Claude deletes inline notes once they are resolved (see below).
 
 ## Who the user is
 
@@ -26,14 +26,29 @@ everything around it. What the user types is what gets merged.
 
 ## Trigger words
 
-- **"review"** (or "done"): the user has finished typing the step. Review what they typed (step 7); edit nothing.
+- **"review"** (or "done"): the user has finished typing the step. Review what they typed (step 7); edit nothing
+  except resolved notes.
 - **"apply"**: the user wants Claude to make the edits just given (the current step's code, or the fixes from the
   last review) in their files, instead of typing them. Apply exactly those, run the tests and checks, and report.
-  Other explicit requests ("implement it", "fix it", "fix", "please fix") count too.
-- **"next"**: the step is accepted. Commit it if that isn't done, then present the next step.
+  Other explicit requests ("implement it", "fix it", "fix", "please fix") count too. One "apply" covers one thing:
+  if a message ends with review fixes and also previews the next step, "apply" means the fixes only. The next step
+  is the user's to decide once they have seen it in full: they type it and say "review", or say "apply" for that
+  step. When it is unclear which of two things an "apply" refers to, ask; never apply both.
+- **"next"**: the step is accepted. Commit it if that isn't done. The review already presented the next step in
+  full (step 9), so the user now types it and says "review", or says "apply" for it. Only if it wasn't presented
+  yet, present it now.
 - **"quiz"**: run the quiz for the step just finished (see below).
 - **"where are we"**: a status recap and nothing else: step k of n, what runs now, what is left, and any open
   design questions.
+
+## Inline notes
+
+- Notes are messages to Claude, written in the files: `(note: ...)` inside markdown text, `# NOTE: ...` in code.
+- They count at any time during a round, not only on "review": on every message, check the step's files for notes
+  and answer each one, before doing whatever the message asks.
+- Resolve each note, with the user's decision where it is a choice. Once a note is resolved, Claude deletes that
+  note (only the note, nothing around it).
+- All notes of a step must be resolved and gone from the files before moving to the next step.
 
 ## Setup (once per round)
 
@@ -86,8 +101,12 @@ everything around it. What the user types is what gets merged.
 7. **Review against the reference.** Run the tests and checks; compare with the reference without copying it in.
    The user skips docstrings: check the logic and code first, then add any missing docstrings yourself (in the
    project's style) and rerun the checks; never flag a missing docstring as a problem.
-   Differences that are improvements are kept (update the reference). Point out real problems only.
+   Differences that are improvements are kept (update the reference). Point out real problems only. Answer and
+   resolve any inline notes (see above); the review doesn't pass while notes are left.
 8. **Claude commits** the step once the review passes, and updates the plan file's status.
+9. **Present the next step in the same message as the review,** in full (position, overview, the complete code to
+   type, as in 1–5), but don't write it into the files until the user answers for that step ("next" then typing,
+   or "apply").
 
 ## After the steps: quiz and "defend it"
 

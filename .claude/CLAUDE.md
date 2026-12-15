@@ -8,3 +8,7 @@
 - This also applies inside skills that format questions as text, such as `grilling`: keep the skill's logic
   (rounds, recommended answers, looking up facts yourself) and put each round's questions through
   AskUserQuestion instead.
+
+## Personal context
+
+- Sports, training, strength program (Essentials 2.0), nutrition or TrainingPeaks questions: first read `~/Library/Mobile Documents/com~apple~CloudDocs/Sport/CLAUDE-SPORT.md`, and save new sports facts there instead of session memory.
