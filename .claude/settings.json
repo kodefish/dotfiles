@@ -1,0 +1,33 @@
+{
+  "model": "claude-fable-5-2",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/retitle.sh",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  },
+  "feedbackDrafts": "off",
+  "spinnerTipsEnabled": false,
+  "tui": "fullscreen",
+  "theme": "dark-ansi",
+  "inputNeededNotifEnabled": true,
+  "agentPushNotifEnabled": true
+}
