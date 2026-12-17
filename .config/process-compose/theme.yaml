@@ -1,0 +1,21 @@
+# Everything in the terminal's own colours, so process-compose follows the
+# Catppuccin theme and macOS light/dark mode like the other tools. The built-in
+# Default theme paints its panels ANSI black, which Catppuccin shows as grey.
+style:
+  body:
+    fgColor: default
+    bgColor: default
+    borderColor: default
+  stat_table:
+    valueFgColor: default
+  proc_table:
+    # Not "default": the selected row is drawn by swapping text and background,
+    # so default-on-default makes it invisible. Named ANSI colours come from the
+    # terminal palette, so this still follows Catppuccin light/dark.
+    fgColor: blue
+    headerFgColor: default
+  help:
+    keyColor: default
+  dialog:
+    bgColor: default
+    fieldBgColor: default
